@@ -4709,6 +4709,21 @@ command execution (e.g. `$(cat file)`).
   *Default:* macOS: `~/Library/Logs/Homebrew`, Linux:
   `${XDG_CACHE_HOME}/Homebrew/Logs` or `~/.cache/Homebrew/Logs`.
 
+`HOMEBREW_MACOS_NEWEST_SUPPORTED`
+
+: If set, treat this major macOS version as the newest supported release.
+  Useful when testing pre-release/macOS betas in local tooling.
+
+  *Default:* `26`.
+
+`HOMEBREW_MACOS_NEWEST_UNSUPPORTED`
+
+: If set, treat this major macOS version as the first unsupported release.
+  Keep this at one greater than `HOMEBREW_MACOS_NEWEST_SUPPORTED` for beta
+  testing.
+  
+  *Default:* One greater than `$HOMEBREW_MACOS_NEWEST_SUPPORTED`.
+
 `HOMEBREW_MAKE_JOBS`
 
 : Use this value as the number of parallel jobs to run when building with
@@ -5032,4 +5047,3 @@ See our issues on GitHub:
 **Homebrew/homebrew-cask**
 
 : <https://github.com/Homebrew/homebrew-cask/issues>
-

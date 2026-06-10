@@ -646,9 +646,25 @@ HOMEBREW_BOTTLE_DEFAULT_DOMAIN="https://ghcr.io/v2/homebrew/core"
 # - Library/Homebrew/os/mac/xcode.rb (latest_version), (minimum_version)
 # and, if needed:
 # - MacOSVersion::SYMBOLS
-HOMEBREW_MACOS_NEWEST_UNSUPPORTED="27"
 # TODO: bump version when new macOS is released
-HOMEBREW_MACOS_NEWEST_SUPPORTED="26"
+HOMEBREW_MACOS_NEWEST_SUPPORTED="${HOMEBREW_MACOS_NEWEST_SUPPORTED:-26}"
+if ! [[ "${HOMEBREW_MACOS_NEWEST_SUPPORTED}" =~ ^[0-9]+$ ]]
+then
+  HOMEBREW_MACOS_NEWEST_SUPPORTED="26"
+fi
+
+# If `HOMEBREW_MACOS_NEWEST_UNSUPPORTED` is unset (or invalid), default to
+# the value that marks the next unreleased major macOS.
+HOMEBREW_MACOS_NEWEST_UNSUPPORTED="${HOMEBREW_MACOS_NEWEST_UNSUPPORTED:-$((HOMEBREW_MACOS_NEWEST_SUPPORTED + 1))}"
+if ! [[ "${HOMEBREW_MACOS_NEWEST_UNSUPPORTED}" =~ ^[0-9]+$ ]]
+then
+  HOMEBREW_MACOS_NEWEST_UNSUPPORTED="$((HOMEBREW_MACOS_NEWEST_SUPPORTED + 1))"
+fi
+
+if (( HOMEBREW_MACOS_NEWEST_UNSUPPORTED <= HOMEBREW_MACOS_NEWEST_SUPPORTED ))
+then
+  HOMEBREW_MACOS_NEWEST_UNSUPPORTED="$((HOMEBREW_MACOS_NEWEST_SUPPORTED + 1))"
+fi
 # TODO: bump version when new macOS is released and update references in:
 # - docs/Installation.md
 # - HOMEBREW_MACOS_OLDEST_SUPPORTED in .github/workflows/release.yml
